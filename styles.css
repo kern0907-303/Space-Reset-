@@ -259,6 +259,7 @@ h3 {
 }
 
 .section {
+  scroll-margin-top: 76px;
   padding: clamp(72px, 10vw, 126px) clamp(20px, 6vw, 88px);
 }
 
@@ -287,11 +288,21 @@ h3 {
   .desktop-nowrap {
     white-space: nowrap;
   }
+
+  #process .section-heading {
+    max-width: 1180px;
+  }
+
+  .process-title {
+    font-size: 2.65rem;
+  }
 }
 
 .symptom-grid,
 .path-grid,
-.process-grid {
+.process-grid,
+.flow-diagram,
+.faq-grid {
   display: grid;
   max-width: 1120px;
   margin: 0 auto;
@@ -304,7 +315,9 @@ h3 {
 
 .symptom-card,
 .path-card,
-.process-step {
+.process-step,
+.flow-step,
+.faq-item {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--white);
@@ -317,7 +330,8 @@ h3 {
 
 .symptom-card span,
 .path-label,
-.value-list span {
+.value-list span,
+.timeline-item span {
   display: inline-block;
   margin-bottom: 16px;
   color: var(--green);
@@ -329,8 +343,12 @@ h3 {
 .path-card p,
 .path-card li,
 .process-step p,
+.flow-step p,
 .copy-stack p,
 .value-list p,
+.timeline-item p,
+.faq-item p,
+.pricing-cta p,
 .upload-panel p {
   color: var(--muted);
 }
@@ -406,6 +424,126 @@ h3 {
   line-height: 1;
 }
 
+.flow-diagram {
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.flow-diagram::before {
+  position: absolute;
+  top: 53px;
+  right: 12.5%;
+  left: 12.5%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--clay));
+  content: "";
+}
+
+.flow-step {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 360px;
+  align-content: start;
+  gap: 10px;
+  padding: 24px;
+}
+
+.flow-step b {
+  color: var(--clay);
+  font-size: 0.82rem;
+  letter-spacing: 0;
+}
+
+.flow-step strong,
+.flow-step small {
+  display: block;
+}
+
+.flow-step strong {
+  color: var(--green-dark);
+  font-size: 0.98rem;
+}
+
+.flow-step small {
+  min-height: 24px;
+  color: var(--clay);
+  font-weight: 800;
+}
+
+.flow-icon {
+  position: relative;
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 10px 24px rgba(30, 107, 85, 0.16);
+}
+
+.plan-icon::before {
+  width: 38px;
+  height: 28px;
+  border: 2px solid var(--green-dark);
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, transparent 48%, var(--line) 49%, var(--line) 51%, transparent 52%),
+    linear-gradient(0deg, transparent 48%, var(--line) 49%, var(--line) 51%, transparent 52%);
+  content: "";
+}
+
+.report-icon::before {
+  width: 34px;
+  height: 42px;
+  border: 2px solid var(--green-dark);
+  border-radius: 4px;
+  background:
+    linear-gradient(var(--clay), var(--clay)) 8px 12px / 18px 2px no-repeat,
+    linear-gradient(var(--line), var(--line)) 8px 21px / 22px 2px no-repeat,
+    linear-gradient(var(--line), var(--line)) 8px 30px / 16px 2px no-repeat;
+  content: "";
+}
+
+.support-icon::before,
+.support-icon::after {
+  position: absolute;
+  border-radius: 50%;
+  content: "";
+}
+
+.support-icon::before {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--green-dark);
+}
+
+.support-icon::after {
+  width: 12px;
+  height: 12px;
+  background: var(--clay);
+  box-shadow:
+    0 -20px 0 -2px var(--green),
+    18px 9px 0 -2px var(--green),
+    -18px 9px 0 -2px var(--green);
+}
+
+.weekly-icon::before {
+  width: 38px;
+  height: 30px;
+  border-right: 2px solid var(--green-dark);
+  border-bottom: 2px solid var(--green-dark);
+  border-left: 2px solid var(--green-dark);
+  border-radius: 4px;
+  background:
+    linear-gradient(var(--green-dark), var(--green-dark)) 0 0 / 100% 2px no-repeat,
+    linear-gradient(var(--clay), var(--clay)) 7px 10px / 8px 8px no-repeat,
+    linear-gradient(var(--line), var(--line)) 20px 12px / 12px 2px no-repeat,
+    linear-gradient(var(--line), var(--line)) 7px 22px / 24px 2px no-repeat;
+  content: "";
+}
+
 .preview-frame {
   max-width: 1080px;
   margin: 36px auto 0;
@@ -464,6 +602,166 @@ h3 {
 
 .report-previews.single-report img {
   box-shadow: var(--shadow);
+}
+
+.timeline-layout {
+  display: grid;
+  max-width: 1120px;
+  margin: 0 auto;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 34px;
+  align-items: start;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding-left: 24px;
+}
+
+.timeline::before {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 7px;
+  width: 2px;
+  background: linear-gradient(var(--green), var(--clay));
+  content: "";
+}
+
+.timeline-item {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  background: var(--white);
+  box-shadow: 0 14px 36px rgba(24, 33, 31, 0.06);
+}
+
+.timeline-item::before {
+  position: absolute;
+  top: 30px;
+  left: -25px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+  content: "";
+}
+
+.timeline-item:nth-child(3)::before {
+  background: var(--clay);
+  box-shadow: 0 0 0 1px var(--clay);
+}
+
+.summary-shot {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.summary-shot img {
+  width: 100%;
+}
+
+.summary-shot figcaption {
+  padding: 14px 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.pricing {
+  background: var(--paper);
+}
+
+.pricing-table {
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.price-row {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  align-items: center;
+  min-height: 74px;
+}
+
+.price-row + .price-row {
+  border-top: 1px solid var(--line);
+}
+
+.price-row > * {
+  padding: 18px 22px;
+}
+
+.price-row > * + * {
+  border-left: 1px solid var(--line);
+}
+
+.price-head {
+  min-height: 54px;
+  background: #24322f;
+  color: var(--white);
+  font-weight: 900;
+}
+
+.price-row strong {
+  color: var(--green-dark);
+  font-size: 1.06rem;
+}
+
+.price-row small {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.price-row.featured {
+  background: #f6efe9;
+}
+
+.price-row.muted-row {
+  background: #f7f9f7;
+}
+
+.pricing-cta {
+  display: flex;
+  max-width: 1120px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 26px auto 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px 24px;
+  background: var(--white);
+}
+
+.pricing-cta p {
+  margin: 0;
+}
+
+.faq-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.faq-item {
+  padding: 28px;
+}
+
+.faq-item p {
+  margin-bottom: 0;
 }
 
 .honesty {
@@ -548,13 +846,71 @@ h3 {
   .symptom-grid,
   .path-grid,
   .process-grid,
+  .flow-diagram,
+  .faq-grid,
   .split,
-  .value-layout {
+  .value-layout,
+  .timeline-layout {
     grid-template-columns: 1fr;
+  }
+
+  .flow-diagram::before {
+    top: 30px;
+    bottom: 30px;
+    left: 56px;
+    width: 2px;
+    height: auto;
+  }
+
+  .flow-step {
+    min-height: 0;
+    padding-left: 92px;
+  }
+
+  .flow-icon {
+    position: absolute;
+    top: 24px;
+    left: 20px;
+    width: 64px;
+    height: 64px;
   }
 
   .path-card {
     min-height: 0;
+  }
+
+  .price-row {
+    grid-template-columns: 1fr;
+  }
+
+  .price-head {
+    display: none;
+  }
+
+  .price-row > * + * {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .price-row > strong::before {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .price-row > strong:nth-child(2)::before {
+    content: "家居";
+  }
+
+  .price-row > strong:nth-child(3)::before {
+    content: "商業空間";
+  }
+
+  .pricing-cta {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .site-footer {
@@ -575,7 +931,26 @@ h3 {
 
   .symptom-card,
   .path-card,
-  .process-step {
+  .process-step,
+  .faq-item {
     padding: 24px;
+  }
+
+  .flow-step {
+    padding: 24px 24px 24px 86px;
+  }
+
+  .flow-icon {
+    left: 18px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .flow-diagram::before {
+    left: 46px;
+  }
+
+  .price-row > * {
+    padding: 16px 18px;
   }
 }

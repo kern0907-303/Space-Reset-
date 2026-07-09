@@ -15,7 +15,7 @@ updateHeader();
 document.querySelectorAll("[data-upload-trigger]").forEach((trigger) => {
   trigger.addEventListener("click", () => {
     if (!formStatus) return;
-    formStatus.textContent = "你正在查看上傳入口。按下「開啟上傳表單」會前往正式 Google 表單。";
+    formStatus.textContent = "你正在查看申請入口。按下「開啟申請表單」會前往正式 Google 表單。";
   });
 });
 
@@ -30,7 +30,7 @@ if (formLink) {
 
     event.preventDefault();
     if (formStatus) {
-      formStatus.textContent = "目前還沒接 Google 表單網址。第一版先用來確認頁面流程與文案。";
+      formStatus.textContent = "目前還沒接 Google 表單網址。這一版先用來確認頁面流程與文案。";
     }
   });
 }
